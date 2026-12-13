@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+
+    <PackageId>TradingLookup.Client</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>TradingLookup</Authors>
+    <Company>TradingLookup</Company>
+    <Description>Read-only .NET client for TradingLookup CC BY 4.0 open financial datasets (prop firms, retail CFD loss rates, economic calendar, global market hours, and UK FCA cryptoasset register). Multi-targeted for .NET 8 and .NET Standard 2.0 for NinjaTrader, cTrader, and QuantConnect integration.</Description>
+    <PackageProjectUrl>https://tradinglookup.com/data/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tradinglookup/tradinglookup-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>finance;trading;prop-firms;market-hours;economic-calendar;cfd;open-data</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright (c) 2026 TradingLookup</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+</Project>
