@@ -26,6 +26,12 @@ jobs:
         run: dotnet test -c Release
       - name: Pack NuGet package
         run: dotnet pack src/TradingLookup.Client/TradingLookup.Client.csproj -c Release -o ./nupkg
+      - name: Upload NuGet package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: ./nupkg/*.nupkg
+          retention-days: 7
       - name: Publish to NuGet.org
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true }}
         env:
